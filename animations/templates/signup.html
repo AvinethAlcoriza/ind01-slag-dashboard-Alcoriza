@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up — IND-01 Slag &amp; Residue Analytics</title>
+  <style>
+    :root {
+      --bg-page: #f3effb;
+      --bg-card: #ffffff;
+      --border-violet: #c4b0f0;
+      --text-main: #1a0b2e;
+      --text-muted: #4c2d73;
+      --violet-dark: #2e1065;
+      --violet-rich: #4c1d95;
+      --violet-mid: #5b21b6;
+    }
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 12px 30px rgba(46, 16, 101, 0.14); }
+      50% { box-shadow: 0 14px 36px rgba(91, 33, 182, 0.24); }
+    }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #e7defa, var(--bg-page) 60%);
+      color: var(--text-main);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-violet);
+      border-top: 5px solid var(--violet-dark);
+      border-radius: 14px;
+      padding: 28px;
+      animation: floatIn 0.55s ease-out, pulseGlow 4s ease-in-out infinite;
+    }
+    .badge {
+      display: inline-block;
+      background: #e7defa;
+      color: var(--violet-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.5rem; color: var(--violet-dark); }
+    .subtitle { margin: 0 0 20px; color: var(--text-muted); font-size: 0.9rem; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; color: var(--text-main); }
+    input[type="text"], input[type="email"], input[type="password"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      border: 1px solid var(--border-violet);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus {
+      outline: none;
+      border-color: var(--violet-rich);
+      box-shadow: 0 0 0 3px rgba(91, 33, 182, 0.15);
+    }
+    .btn-submit {
+      width: 100%;
+      margin-top: 6px;
+      padding: 11px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--violet-dark), var(--violet-mid));
+      color: #ffffff;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+    .btn-submit:hover { transform: translateY(-1px); opacity: 0.96; }
+    .msg { padding: 9px 12px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 12px; }
+    .msg.error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .msg.success { background: #ede9fe; color: var(--violet-dark); border: 1px solid var(--border-violet); }
+    .err-text { color: #b91c1c; font-size: 0.8rem; margin-top: 4px; }
+    .footer-link { text-align: center; margin-top: 18px; font-size: 0.88rem; color: var(--text-muted); }
+    .footer-link a { color: var(--violet-rich); font-weight: 600; text-decoration: none; }
+    .footer-link a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="auth-card">
+    <span class="badge">IND-01 • Slag &amp; Residue</span>
+    <h1>Create Account</h1>
+    <p class="subtitle">Register to access the protected engineering analytics dashboard.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="msg {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <form method="POST" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="field">
+        {{ form.username.label }}
+        {{ form.username(placeholder="Enter username") }}
+        {% for err in form.username.errors %}<div class="err-text">{{ err }}</div>{% endfor %}
+      </div>
+      <div class="field">
+        {{ form.email.label }}
+        {{ form.email(placeholder="student@tup.edu.ph") }}
+        {% for err in form.email.errors %}<div class="err-text">{{ err }}</div>{% endfor %}
+      </div>
+      <div class="field">
+        {{ form.password.label }}
+        {{ form.password(placeholder="At least 6 characters") }}
+        {% for err in form.password.errors %}<div class="err-text">{{ err }}</div>{% endfor %}
+      </div>
+      <div class="field">
+        {{ form.confirm_password.label }}
+        {{ form.confirm_password(placeholder="Repeat password") }}
+        {% for err in form.confirm_password.errors %}<div class="err-text">{{ err }}</div>{% endfor %}
+      </div>
+      {{ form.submit(class_="btn-submit") }}
+    </form>
+
+    <div class="footer-link">
+      Already have an account? <a href="{{ url_for('login') }}">Sign In</a>
+    </div>
+  </div>
+</body>
+</html>

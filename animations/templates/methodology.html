@@ -1,0 +1,49 @@
+
+{% extends "_layout.html" %}
+{% block title %}Methodology — IND-01 Mining Waste Research{% endblock %}
+{% block content %}
+  <div class="card">
+    <h1 style="margin: 0 0 8px; font-size: 1.5rem;">Methodology, Data Pipeline &amp; Limitations</h1>
+    <p style="color: var(--muted); line-height: 1.55; margin: 0 0 14px;">
+      <strong>Title:</strong> Statistical Analysis of Mining Waste Generation Across Different Mines and Production Years<br>
+      <strong>Research Question:</strong> How does the recorded quantity of mining waste vary across mines and production years?
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 220px;">Pipeline / Method Stage</th>
+          <th>Guideline-Aligned Rule &amp; Caveat</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Load &amp; Schema Check</strong></td>
+          <td>Reads <code>data/waste.csv</code>, checks required columns and units, and raises readable errors rather than silently substituting zeros if files/columns are invalid.</td>
+        </tr>
+        <tr>
+          <td><strong>2. Standardize &amp; Flag Estimates</strong></td>
+          <td>Converts numeric and date/year fields, records conversion failures, and flags or separates estimated/imputed values from directly measured figures.</td>
+        </tr>
+        <tr>
+          <td><strong>3. Unique Filter &amp; Groups</strong></td>
+          <td>Applies the approved unique filter to produce a non-identical subset and compares mines and production years with explicit group sizes and units.</td>
+        </tr>
+        <tr>
+          <td><strong>4. Clean &amp; Flag Outliers</strong></td>
+          <td>Handles missing values and genuine duplicates using documented rules, and flags statistical outliers (e.g., IQR) without assuming every outlier is a fault or sensor error.</td>
+        </tr>
+        <tr>
+          <td><strong>5. Analyze, Visualize &amp; Export</strong></td>
+          <td>Computes NumPy statistics (sample <code>ddof=1</code> variance/std where applicable, skewness, IQR, correlation, and group comparisons) and exports plots, animations, and tables matching the IEEE paper.</td>
+        </tr>
+        <tr>
+          <td><strong>Rate &amp; Paper Alignment</strong></td>
+          <td>Inspects variable definitions before treating ratios/rates as waste-generation rates, restricts claims to observed evidence, and reports the exact same subset and figures as the 6–10-page IEEE paper.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
+```[cite: 24, 25, 26, 28, 35]
+
+---

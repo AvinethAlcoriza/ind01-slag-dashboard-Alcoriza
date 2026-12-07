@@ -1,0 +1,61 @@
+{% extends "_layout.html" %}
+{% block title %}Home - IND-01 Mining Waste Research{% endblock %}
+{% block content %}
+  <div class="card">
+    <div style="font-size: 0.78rem; color: var(--muted); margin-bottom: 6px;">
+      Topic IND-01 • Industrial Process and Waste
+    </div>
+    <h1 style="margin: 0 0 8px; font-size: 1.55rem;">
+      Statistical Analysis of Mining Waste Generation Across Different Mines and Production Years
+    </h1>
+    <p style="margin: 0 0 10px; color: var(--text); font-weight: 600;">
+      Research Question: How does the recorded quantity of mining waste vary across mines and production years?
+    </p>
+    <p style="margin: 0; color: var(--muted); line-height: 1.55;">
+      This application analyzes mining waste records from <strong>waste.csv</strong> to examine waste mass relative to
+      material throughput across mines and production years, while distinguishing directly measured observations from
+      estimated values and noting limitations on waste-generation rate interpretation.
+    </p>
+  </div>
+
+  <div class="card">
+    <div style="font-size: 0.78rem; color: var(--muted);">Project &amp; Author</div>
+    <h2 style="margin: 4px 0 6px; font-size: 1.25rem;">Avineth Alcoriza (TUPM-26-1085)</h2>
+    <p style="margin: 0; color: var(--muted); font-size: 0.9rem;">
+      Computer Programming 1 • Pillar 5 (Industrial Process and Waste) • Concept 01 (IND-01).
+      Use <strong>Dashboard</strong> and <strong>Analysis</strong> (after signing in) to view statistics, mine/year
+      comparisons, individual chart tabs, and animations.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin: 0 0 10px; font-size: 1.1rem;">Key Scope &amp; Evidence Caveats</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Aspect</th>
+          <th>Guideline &amp; Research Note</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Waste &amp; Material Fields</strong></td>
+          <td>Inspects recorded waste/residue mass and material/throughput fields (such as waste tonnes and total material tonnes) with explicit units.</td>
+        </tr>
+        <tr>
+          <td><strong>Estimated vs. Measured</strong></td>
+          <td>Some records may be estimated to fill missing information rather than directly measured; estimated records should be identified and not treated as raw measurements.</td>
+        </tr>
+        <tr>
+          <td><strong>Rate &amp; Causal Limits</strong></td>
+          <td>Derived ratios or rates require verifying variable definitions and denominators; descriptive variation shows association within the observed subset, not causation.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
+```[cite: 23, 24, 26, 35]
+
+---
+
+

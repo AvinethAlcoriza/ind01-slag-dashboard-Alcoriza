@@ -1,0 +1,89 @@
+{
+  "ddof_note": "Sample variance and standard deviation use ddof=1 (n - 1 denominator).",
+  "variables": {
+    "Residue_Tonnes": {
+      "count": 750,
+      "mean": 85765275.226,
+      "median": 24660500.0,
+      "std_dev_sample": 265940458.4576,
+      "variance_sample": 7.0724327444664296e+16,
+      "skewness": 7.0598,
+      "iqr": 59064997.5025,
+      "range": 2547201400.0
+    },
+    "Total_Material_Tonnes": {
+      "count": 165,
+      "mean": 47012912.8648,
+      "median": 33655305.6,
+      "std_dev_sample": 54092893.2513,
+      "variance_sample": 2926041100300681.5,
+      "skewness": 1.4791,
+      "iqr": 67238573.803,
+      "range": 221282630.4
+    },
+    "Residue_to_Total_Material_Ratio": {
+      "count": 165,
+      "mean": 0.7193,
+      "median": 0.7291,
+      "std_dev_sample": 0.2288,
+      "variance_sample": 0.0524,
+      "skewness": 0.2721,
+      "iqr": 0.2409,
+      "range": 1.528
+    }
+  },
+  "correlation": {
+    "total_material_vs_residue_pearson_r": 0.9364
+  },
+  "outliers_iqr": {
+    "Residue_Tonnes": {
+      "q1": 4333168.4975,
+      "q3": 63398166.0,
+      "iqr": 59064997.5025,
+      "lower_fence": -84264327.7562,
+      "upper_fence": 151995662.2537,
+      "flagged_count": 79
+    },
+    "Total_Material_Tonnes": {
+      "q1": 3631426.197,
+      "q3": 70870000.0,
+      "iqr": 67238573.803,
+      "lower_fence": -97226434.5075,
+      "upper_fence": 171727860.7045,
+      "flagged_count": 12
+    },
+    "Residue_to_Total_Material_Ratio": {
+      "q1": 0.6029,
+      "q3": 0.8438,
+      "iqr": 0.2409,
+      "lower_fence": 0.2415,
+      "upper_fence": 1.2051,
+      "flagged_count": 8
+    }
+  },
+  "group_comparison": {
+    "group_column": "type_mining",
+    "total_observations": 750,
+    "grouped_observations_total": 750,
+    "groups": {
+      "Surface": {
+        "count": 174,
+        "mean_residue_tonnes": 32818126.69,
+        "median_residue_tonnes": 27853761.6,
+        "std_residue_tonnes": 33427003.51
+      },
+      "Underground": {
+        "count": 14,
+        "mean_residue_tonnes": 876848.2,
+        "median_residue_tonnes": 390510.5,
+        "std_residue_tonnes": 941347.01
+      },
+      "Missing / Unspecified": {
+        "count": 562,
+        "mean_residue_tonnes": 104272822.95,
+        "median_residue_tonnes": 24872975.5,
+        "std_residue_tonnes": 304447214.98
+      }
+    }
+  }
+}

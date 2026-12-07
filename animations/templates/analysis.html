@@ -1,0 +1,280 @@
+{% extends "_layout.html" %}
+{% block title %}Analysis — IND-01 Mining Waste Research{% endblock %}
+{% block content %}
+  <div style="font-size: 0.78rem; color: var(--muted);">
+    IND-01 • waste.csv • {{ kpis.record_count }} observations
+  </div>
+  <h1 style="margin: 2px 0 14px; font-size: 1.55rem;">Mining Waste Explorer</h1>
+
+  <div class="subtabs">
+    <button type="button" class="subtab-btn active" data-panel="p-overview">Overview</button>
+    <button type="button" class="subtab-btn" data-panel="p-stats">Statistics</button>
+    <button type="button" class="subtab-btn" data-panel="p-charts">Charts</button>
+    <button type="button" class="subtab-btn" data-panel="p-animations">Animations</button>
+    <button type="button" class="subtab-btn" data-panel="p-data">Data &amp; Preview</button>
+  </div>
+
+  <!-- Sub-tab 1: Overview -->
+  <div id="p-overview" class="panel active">
+    <div class="kpi-row">
+      <div class="kpi-box">
+        <div class="kpi-title">Observations</div>
+        <div class="kpi-num">{{ kpis.record_count }}</div>
+        <div class="kpi-sub">Cleaned dataset records</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-title">Total Recorded Waste (t)</div>
+        <div class="kpi-num">
+          {% if kpis.total_residue_tonnes is not none %}
+            {{ "{:,.2f}".format(kpis.total_residue_tonnes) }}
+          {% else %}
+            N/A
+          {% endif %}
+        </div>
+        <div class="kpi-sub">Recorded waste quantity (tonnes)</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-title">Avg Waste-to-Material Ratio</div>
+        <div class="kpi-num">
+          {% if kpis.average_residue_to_total_material_ratio is not none %}
+            {{ kpis.average_residue_to_total_material_ratio }}
+          {% else %}
+            N/A
+          {% endif %}
+        </div>
+        <div class="kpi-sub">
+          Valid material rows: {{ kpis.records_with_total_material | default("N/A") }} |
+          Missing/zero material: {{ kpis.records_without_total_material | default("N/A") }}
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin: 0 0 8px; font-size: 1.1rem;">Engineering Summary</h2>
+      {% set r_val = stats.correlation.total_material_vs_residue_pearson_r | default(None) %}
+      <p style="margin: 0 0 8px; color: var(--muted); line-height: 1.55;">
+        Average waste-to-total-material ratio is
+        <strong>
+          {% if kpis.average_residue_to_total_material_ratio is not none %}
+            {{ kpis.average_residue_to_total_material_ratio }}
+          {% else %}
+            N/A
+          {% endif %}
+        </strong>
+        across records with valid total material values, with linear correlation
+        <strong>
+          r = {{ r_val if r_val is not none else "N/A" }}
+        </strong>
+        between total material and recorded waste mass.
+      </p>
+      <p style="margin: 0; color: var(--muted); font-size: 0.88rem; line-height: 1.5;">
+        <strong>Caveat:</strong> Do not interpret total material as ore throughput or treat derived ratios as direct
+        waste-generation rates without checking variable definitions, missing material entries, and estimated records.
+      </p>
+    </div>
+  </div>
+
+  <!-- Sub-tab 2: Statistics -->
+  <div id="p-stats" class="panel">
+    <div class="card">
+      <h2 style="margin: 0 0 6px; font-size: 1.1rem;">Descriptive Statistics &amp; IQR Outliers</h2>
+      <p style="margin: 0 0 12px; color: var(--muted); font-size: 0.85rem;">{{ stats.ddof_note }}</p>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Variable</th>
+              <th>Count</th>
+              <th>Mean</th>
+              <th>Median</th>
+              <th>Std Dev</th>
+              <th>Variance</th>
+              <th>Skewness</th>
+              <th>IQR</th>
+              <th>Outliers</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for var_name, m in stats.variables.items() %}
+            {% set out = stats.outliers_iqr.get(var_name, {}) %}
+            <tr>
+              <td><strong>{{ var_name }}</strong></td>
+              <td>{{ m.count }}</td>
+              <td>{{ m.mean }}</td>
+              <td>{{ m.median }}</td>
+              <td>{{ m.std_dev_sample }}</td>
+              <td>{{ m.variance_sample }}</td>
+              <td>{{ m.skewness }}</td>
+              <td>{{ m.iqr }}</td>
+              <td>{{ out.flagged_count }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+{% if stats.group_comparison.groups %}
+    <div class="card">
+      <h3 style="margin: 0 0 6px; font-size: 1rem;">
+        Group Comparison ({{ stats.group_comparison.group_column }})
+      </h3>
+      <p style="margin: 0 0 10px; color: var(--muted); font-size: 0.85rem;">
+        Includes all observations in the cleaned subset; blank or unrecorded
+        <code>{{ stats.group_comparison.group_column }}</code> entries are grouped under
+        <strong>Missing / Unspecified</strong>.
+      </p>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Group</th>
+              <th>Count</th>
+              <th>Mean Residue (t)</th>
+              <th>Median Residue (t)</th>
+              <th>Std Dev Residue (t)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for grp, g in stats.group_comparison.groups.items() %}
+            <tr>
+              <td><strong>{{ grp }}</strong></td>
+              <td>{{ g.count }}</td>
+              <td>{{ g.mean_residue_tonnes }}</td>
+              <td>{{ g.median_residue_tonnes }}</td>
+              <td>{{ g.std_residue_tonnes }}</td>
+            </tr>
+            {% endfor %}
+            <tr>
+              <td><strong>Total Classified / Included</strong></td>
+              <td><strong>{{ stats.group_comparison.grouped_observations_total }} / {{ stats.group_comparison.total_observations }}</strong></td>
+              <td>—</td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% endif %}
+
+    {% if annual_summary %}
+    <div class="card">
+      <h3 style="margin: 0 0 10px; font-size: 1rem;">Annual Recorded Waste Summary</h3>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th>Records</th>
+              <th>Total Waste (t)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in annual_summary %}
+            <tr>
+              <td><strong>{{ row.Year }}</strong></td>
+              <td>{{ row.count }}</td>
+              <td>{{ "{:,.2f}".format(row.Residue_Tonnes) }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Sub-tab 3: Charts -->
+  <div id="p-charts" class="panel">
+    <div class="chart-subtabs">
+      <button type="button" class="ctab-btn active" data-cpanel="c-1">Chart 1: Annual Waste</button>
+      <button type="button" class="ctab-btn" data-cpanel="c-2">Chart 2: Waste Distribution</button>
+      <button type="button" class="ctab-btn" data-cpanel="c-3">Chart 3: Material vs. Waste</button>
+    </div>
+
+    <div id="c-1" class="cpanel active card">
+      <div class="chart-banner">
+        <h3>Chart 1 — Annual Recorded Mining Waste</h3>
+        <p>Tracks recorded mining waste totals across reporting years</p>
+      </div>
+      <img class="visual-img" src="{{ url_for('static', filename='charts/chart_1_annual_waste.png') }}" alt="Chart 1 Annual Mining Waste">
+    </div>
+
+    <div id="c-2" class="cpanel card">
+      <div class="chart-banner">
+        <h3>Chart 2 — Distribution of Mining Waste Quantities</h3>
+        <p>Shows spread and skewness of recorded waste quantities</p>
+      </div>
+      <img class="visual-img" src="{{ url_for('static', filename='charts/chart_2_waste_distribution.png') }}" alt="Chart 2 Mining Waste Distribution">
+    </div>
+
+    <div id="c-3" class="cpanel card">
+      <div class="chart-banner">
+        <h3>Chart 3 — Total Material vs. Recorded Mining Waste</h3>
+        <p>Compares total material with recorded waste where positive material values exist</p>
+      </div>
+      <img class="visual-img" src="{{ url_for('static', filename='charts/chart_3_material_vs_waste.png') }}" alt="Chart 3 Total Material vs Mining Waste">
+    </div>
+  </div>
+
+  <!-- Sub-tab 4: Animations -->
+  <div id="p-animations" class="panel">
+    <div class="card">
+      <h2 style="margin: 0 0 10px; font-size: 1.05rem;">Animation 1 — Waste Types by Year</h2>
+      <iframe
+        src="{{ url_for('static', filename='animations/anim_1_residue_timeline.html') }}"
+        style="width: 100%; height: 440px; border: 1px solid var(--border); border-radius: 8px;"
+        title="Waste Types by Year Animation"></iframe>
+    </div>
+    <div class="card">
+      <h2 style="margin: 0 0 10px; font-size: 1.05rem;">Animation 2 — Cumulative Recorded Mining Waste</h2>
+      <img class="visual-img" src="{{ url_for('static', filename='animations/anim_2_cumulative_waste.gif') }}" alt="Cumulative Recorded Mining Waste Animation">
+    </div>
+  </div>
+
+  <!-- Sub-tab 5: Data & Preview -->
+  <div id="p-data" class="panel">
+    <div class="card">
+      <h2 style="margin: 0 0 10px; font-size: 1.05rem;">Cleaned Data Preview (First 12 Rows)</h2>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              {% for col in preview_cols %}<th>{{ col }}</th>{% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in preview_rows %}
+            <tr>
+              {% for col in preview_cols %}<td>{{ row[col] }}</td>{% endfor %}
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.querySelectorAll(".subtab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".subtab-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(btn.dataset.panel).classList.add("active");
+    });
+  });
+
+  document.querySelectorAll(".ctab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".ctab-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".cpanel").forEach((p) => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(btn.dataset.cpanel).classList.add("active");
+    });
+  });
+</script>
+{% endblock %}

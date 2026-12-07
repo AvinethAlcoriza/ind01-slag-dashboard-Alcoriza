@@ -1,0 +1,13 @@
+<!-- animations/templates/about.html -->
+{% extends "_layout.html" %}
+{% block title %}About the System — IND-01 Residue Research{% endblock %}
+{% block content %}
+  <div class="card">
+    <h1 style="margin: 0 0 8px; font-size: 1.5rem;">About the System</h1>
+    <p style="color: var(--muted); line-height: 1.55; margin: 0;">
+      Built with Flask, Jinja2, Flask-WTF, Flask-SQLAlchemy, Flask-Login, Pandas, and NumPy for Computer Programming 1
+      (Topic <strong>IND-01: Slag or Residue Generation</strong>). User accounts are stored in SQLite with hashed passwords and
+      CSRF-protected POST sign-out.
+    </p>
+  </div>
+{% endblock %}

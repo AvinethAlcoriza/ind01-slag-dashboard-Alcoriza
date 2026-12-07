@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signed Out — IND-01 Slag &amp; Residue Analytics</title>
+  <style>
+    :root {
+      --bg-page: #f3effb;
+      --bg-card: #ffffff;
+      --border-violet: #c4b0f0;
+      --text-main: #1a0b2e;
+      --text-muted: #4c2d73;
+      --violet-dark: #2e1065;
+      --violet-mid: #5b21b6;
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(12px); }
+      70% { transform: scale(1.02) translateY(0); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes checkBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #e7defa, var(--bg-page) 65%);
+      color: var(--text-main);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .out-card {
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-violet);
+      border-top: 5px solid var(--violet-dark);
+      border-radius: 14px;
+      padding: 32px 26px;
+      box-shadow: 0 12px 30px rgba(46, 16, 101, 0.14);
+      animation: popIn 0.5s ease-out;
+    }
+    .icon-ring {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: #e7defa;
+      color: var(--violet-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      animation: checkBounce 2.2s ease-in-out infinite;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.45rem; color: var(--violet-dark); }
+    p { margin: 0 0 22px; color: var(--text-muted); font-size: 0.92rem; }
+    .btn-link {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--violet-dark), var(--violet-mid));
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="out-card">
+    <div class="icon-ring">✓</div>
+    <h1>You Have Signed Out</h1>
+    <p>Your session has ended safely. Protected dashboard routes now require sign-in again.</p>
+    <a class="btn-link" href="{{ url_for('login') }}">Back to Sign In</a>
+  </div>
+</body>
+</html>

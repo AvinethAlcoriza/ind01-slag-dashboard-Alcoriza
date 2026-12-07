@@ -1,0 +1,4 @@
+type_mining,count,mean_residue_tonnes,median_residue_tonnes,std_residue_tonnes
+Surface,174,32818126.69,27853761.6,33427003.51
+Underground,14,876848.2,390510.5,941347.01
+Missing / Unspecified,562,104272822.95,24872975.5,304447214.98

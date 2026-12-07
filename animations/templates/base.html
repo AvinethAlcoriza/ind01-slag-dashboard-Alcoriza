@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IND-01 Mining Slag & Residue Dashboard</title>
+  <style>
+    :root {
+      --bg-page: #f3effb;        /* Soft deep-violet tinted white */
+      --bg-card: #ffffff;        /* Crisp white cards */
+      --bg-soft: #e7defa;        /* Deeper lavender-violet surface tint */
+      --border-violet: #c4b0f0;  /* Rich violet border */
+      --text-main: #1a0b2e;      /* Deep dark violet ink */
+      --text-muted: #4c2d73;     /* Muted dark violet for labels */
+      --violet-dark: #3b0764;    /* Very dark violet / plum */
+      --violet-rich: #4c1d95;    /* Deep royal violet */
+      --violet-mid: #5b21b6;     /* Saturated violet accent */
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      margin: 0;
+      padding: 24px;
+    }
+
+    .dashboard-header {
+      background: linear-gradient(135deg, #2e1065 0%, #4c1d95 55%, #5b21b6 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 22px rgba(46, 16, 101, 0.22);
+    }
+
+    .dashboard-header h1 {
+      margin: 0 0 6px;
+      font-size: 1.6rem;
+      color: #ffffff;
+    }
+
+    .dashboard-header p {
+      margin: 0;
+      color: #ddd6fe;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-violet);
+      border-top: 4px solid var(--violet-dark);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 3px 12px rgba(46, 16, 101, 0.08);
+    }
+
+    .kpi-label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 1.25rem;
+      color: var(--violet-dark);
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      margin: 24px 0 12px;
+      color: var(--violet-dark);
+      border-left: 4px solid var(--violet-rich);
+      padding-left: 10px;
+    }
+
+    .visual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-violet);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 3px 12px rgba(46, 16, 101, 0.08);
+    }
+
+    .card h3 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      color: var(--violet-dark);
+    }
+
+    .card img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--bg-soft);
+      display: block;
+    }
+
+    .card iframe {
+      background: #ffffff;
+      border-radius: 8px;
+      border: 1px solid var(--bg-soft);
+    }
+  </style>
+</head>
+<body>
+  {% block content %}{% endblock %}
+</body>
+</html>

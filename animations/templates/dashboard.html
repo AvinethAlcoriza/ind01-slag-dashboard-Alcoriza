@@ -1,0 +1,105 @@
+
+{% extends "_layout.html" %}
+{% block title %}Dashboard — IND-01 Mining Waste Research{% endblock %}
+
+{% block content %}
+<div class="chart-banner">
+    <div style="font-size: 0.78rem; opacity: 0.85;">
+        IND-01 • MINING WASTE GENERATION
+    </div>
+
+    <h1 style="margin: 4px 0;">
+        Statistical Analysis of Mining Waste Generation Across Different Mines and Production Years
+    </h1>
+
+    <p>
+        How does the recorded quantity of mining waste vary across different mines and production years?
+    </p>
+</div>
+
+<div class="kpi-row">
+    <div class="kpi-box">
+        <div class="kpi-title">Observations Analyzed</div>
+        <div class="kpi-num">{{ kpis.record_count }}</div>
+        <div class="kpi-sub">Cleaned dataset records</div>
+    </div>
+
+    <div class="kpi-box">
+        <div class="kpi-title">Total Mining Waste</div>
+        <div class="kpi-num">
+            {{ "{:,.2f}".format(kpis.total_residue_tonnes) }}
+        </div>
+        <div class="kpi-sub">Recorded waste quantity (tonnes)</div>
+    </div>
+
+    <div class="kpi-box">
+        <div class="kpi-title">Average Waste-to-Material Ratio</div>
+        <div class="kpi-num">
+            {% if kpis.average_residue_to_total_material_ratio is not none %}
+                {{ kpis.average_residue_to_total_material_ratio }}
+            {% else %}
+                N/A
+            {% endif %}
+        </div>
+        <div class="kpi-sub">Based only on records with valid material values</div>
+    </div>
+</div>
+
+<div class="card">
+    <h2 style="margin: 0 0 10px; font-size: 1.1rem;">
+        Dataset Information and Methodology
+    </h2>
+
+    <table>
+        <tbody>
+            <tr>
+                <th style="width: 210px;">Topic ID</th>
+                <td>IND-01 — Slag or Residue Generation (Mining Waste)</td>
+            </tr>
+
+            <tr>
+                <th>Dataset</th>
+                <td>Open Database on Global Coal and Metal Mine Production</td>
+            </tr>
+
+            <tr>
+                <th>Dataset File</th>
+                <td>data/waste.csv</td>
+            </tr>
+
+            <tr>
+                <th>Total Recorded Waste</th>
+                <td>{{ "{:,.2f}".format(kpis.total_residue_tonnes) }} tonnes</td>
+            </tr>
+
+            <tr>
+                <th>Records With Material Values</th>
+                <td>{{ kpis.records_with_total_material }}</td>
+            </tr>
+
+            <tr>
+                <th>Records Without Material Values</th>
+                <td>{{ kpis.records_without_total_material }}</td>
+            </tr>
+
+            <tr>
+                <th>Statistical Convention</th>
+                <td>
+                    Descriptive statistics and correlation are calculated using
+                    available valid records. Missing values are not replaced with
+                    invented quantities.
+                </td>
+            </tr>
+
+            <tr>
+                <th>Data Limitation</th>
+                <td>
+                    Some reported waste quantities may be estimated or derived.
+                    Therefore, calculated ratios should be interpreted carefully
+                    and not automatically treated as direct measurements.
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+{% endblock %}
